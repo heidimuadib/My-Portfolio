@@ -1,76 +1,90 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#work" },
+  { label: "Approach", href: "#approach" },
+  { label: "Toolkit", href: "#toolkit" },
   { label: "Contact", href: "#contact" },
 ];
+
+function ThemeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path className="theme-icon-sun" d="M12 3V1m0 22v-2m9-9h2M1 12h2m15.36-6.36 1.42-1.42M4.22 19.78l1.42-1.42m12.72 0 1.42 1.42M4.22 4.22l1.42 1.42M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z" />
+      <path className="theme-icon-moon" d="M20.2 15.4A8.7 8.7 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      const sections = document.querySelectorAll("section[id]");
-      let current = "";
-      sections.forEach((sec) => {
-        if (window.scrollY >= sec.offsetTop - 100) {
-          current = sec.getAttribute("id");
-        }
-      });
-      setActiveSection(current);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setMobileOpen(false);
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
-  const handleClick = (e, href) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", mobileOpen);
+    return () => document.body.classList.remove("menu-open");
+  }, [mobileOpen]);
+
+  const toggleTheme = () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem("portfolio-theme", nextTheme);
   };
 
   return (
-    <nav className={`navbar${scrolled ? " scrolled" : ""}`} id="navbar">
-      <a href="#" className="nav-logo" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
-        &lt;PB /&gt;
-      </a>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+      <nav className="navbar" aria-label="Primary navigation">
+        <a className="brand" href="#top" aria-label="Paul Bongaos, home">
+          <span className="brand-mark" aria-hidden="true">P</span>
+          <span>Paul Bongaos</span>
+        </a>
 
-      <ul className={`nav-links${mobileOpen ? " active" : ""}`}>
-        {NAV_ITEMS.map((item) => (
-          <li key={item.href}>
-            <a
-              href={item.href}
-              className={activeSection === item.href.slice(1) ? "active" : ""}
-              onClick={(e) => handleClick(e, item.href)}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+        <div className={`nav-panel${mobileOpen ? " is-open" : ""}`}>
+          <ul className="nav-links">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} onClick={() => setMobileOpen(false)}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+          <a className="nav-email" href="mailto:paul.bongaos.work@gmail.com">
+            Start a project <span aria-hidden="true">↗</span>
+          </a>
+        </div>
 
-
-      {/* Invisible spacer to center the nav links on desktop */}
-      <div className="nav-spacer" style={{ width: "60px" }}></div>
-
-      <button
-        className="menu-toggle"
-        aria-label="Toggle menu"
-        onClick={() => setMobileOpen((v) => !v)}
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </nav>
+        <div className="nav-actions">
+          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label="Toggle light and dark mode">
+            <ThemeIcon />
+          </button>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </nav>
+    </header>
   );
 }

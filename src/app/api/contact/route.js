@@ -4,45 +4,69 @@ export async function POST(request) {
   try {
     const data = await request.json();
 
+    // Silently accept bot submissions so the honeypot is not discoverable.
+    if (data.website) {
+      return NextResponse.json({ success: true });
+    }
+
+    const name = typeof data.name === "string" ? data.name.trim() : "";
+    const email = typeof data.email === "string" ? data.email.trim() : "";
+    const subject = typeof data.subject === "string" ? data.subject.trim() : "";
+    const message = typeof data.message === "string" ? data.message.trim() : "";
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const isInvalid =
+      !name ||
+      name.length > 100 ||
+      !emailPattern.test(email) ||
+      email.length > 160 ||
+      !message ||
+      message.length > 3000 ||
+      subject.length > 160;
+
+    if (isInvalid) {
+      return NextResponse.json(
+        { success: false, error: "Invalid form data." },
+        { status: 400 }
+      );
+    }
+
     const webhookUrl = process.env.N8N_WEBHOOK_URL;
-
-    console.log("=== N8N WEBHOOK DEBUG ===");
-    console.log("Webhook URL:", webhookUrl ?? "NOT DEFINED");
-    console.log("Payload:", JSON.stringify(data, null, 2));
-
     if (!webhookUrl) {
-      console.warn("N8N_WEBHOOK_URL is not defined in environment variables. Simulating success.");
-      return NextResponse.json({ success: true, simulated: true });
+      console.error("Contact webhook is not configured.");
+      return NextResponse.json(
+        { success: false, error: "Contact service unavailable." },
+        { status: 503 }
+      );
     }
 
     const response = await fetch(webhookUrl, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        ...data,
+        name,
+        email,
+        subject,
+        message,
         source: "Portfolio Website",
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       }),
+      signal: AbortSignal.timeout(10000),
     });
 
-    console.log("n8n response status:", response.status);
-
     if (!response.ok) {
-      const errorBody = await response.text();
-      console.error(`n8n responded with status: ${response.status}`);
-      console.error(`n8n error response body: ${errorBody}`);
-      throw new Error(`Webhook responded with status: ${response.status} — ${errorBody}`);
+      throw new Error(`Webhook responded with status ${response.status}`);
     }
-
-    const responseBody = await response.text();
-    console.log("n8n success response:", responseBody);
-    console.log("=========================");
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Failed to connect to n8n:", error.message);
-    return NextResponse.json({ success: false, error: "Failed to send message." }, { status: 500 });
+    console.error(
+      "Contact delivery failed:",
+      error instanceof Error ? error.message : "Unknown error"
+    );
+    return NextResponse.json(
+      { success: false, error: "Failed to send message." },
+      { status: 500 }
+    );
   }
 }

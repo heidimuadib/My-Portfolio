@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Paul Bongaos — Portfolio
 
-## Getting Started
+A project-first portfolio for an automation engineer and full-stack developer. Built with Next.js 16 and React 19.
 
-First, run the development server:
+## Design
+
+The redesign uses an editorial warm-neutral visual system, a single vermilion accent, responsive project layouts, and persistent light/dark themes. The audit and implementation prompt are documented in [DESIGN_BRIEF.md](./DESIGN_BRIEF.md).
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Contact form
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set the webhook endpoint in `.env.local`:
 
-## Learn More
+```text
+N8N_WEBHOOK_URL=https://your-webhook.example
+```
 
-To learn more about Next.js, take a look at the following resources:
+The API validates field lengths and email format, uses a honeypot, avoids logging submitted personal data, and times out stalled webhook requests.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```

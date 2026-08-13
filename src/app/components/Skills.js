@@ -1,85 +1,54 @@
 "use client";
-import { useScrollReveal, useSkillBarAnimation } from "../hooks";
 
-const SKILLS = [
+import { useScrollReveal } from "../hooks";
+
+const CAPABILITIES = [
   {
-    icon: "⚙️",
-    title: "Automation & DevOps",
-    desc: "Building intelligent workflows, RPA bots, and CI/CD pipelines for maximum efficiency.",
-    tags: ["GoHighLevel", "n8n", "Make (Integromat)", "Zapier", "Slack", "Zoom", "Tally", "Airtable", "Calendly", "Docker", "GitHub Actions"],
-    tagColor: "purple",
-    bars: [
-      { label: "Workflow Automation", value: 95, color: "purple" },
-      { label: "CI/CD Pipelines", value: 85, color: "purple" },
-    ],
+    number: "01",
+    title: "Automation",
+    description: "Lead capture, routing, CRM orchestration, alerts, and multi-step operational workflows.",
+    tools: ["n8n", "GoHighLevel", "Make", "Zapier", "Airtable", "Slack", "Webhooks"],
   },
   {
-    icon: "🎨",
-    title: "Frontend Development",
-    desc: "Crafting responsive, performant, and beautiful user interfaces with modern frameworks.",
-    tags: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5/CSS3", "Tailwind CSS", "Vue.js", "Framer Motion"],
-    tagColor: "green",
-    bars: [
-      { label: "React / Next.js", value: 90, color: "green" },
-      { label: "UI/UX Design", value: 82, color: "green" },
-    ],
+    number: "02",
+    title: "Product interfaces",
+    description: "Responsive web experiences and practical dashboards designed around real user tasks.",
+    tools: ["React", "Next.js", "JavaScript", "TypeScript", "HTML", "CSS", "Tailwind"],
   },
   {
-    icon: "🔧",
-    title: "Backend & Cloud",
-    desc: "Engineering robust APIs, microservices, and cloud-native architectures at scale.",
-    tags: ["Node.js", "Python", "PostgreSQL", "MongoDB", "Firebase", "PHP", "Laravel (PHP Framework)", "Supabase", "Java", "C++", "MySQL"],
-    tagColor: "orange",
-    bars: [
-      { label: "API Architecture", value: 90, color: "cyan" },
-      { label: "Cloud Services", value: 86, color: "cyan" },
-    ],
+    number: "03",
+    title: "Backend systems",
+    description: "APIs, data models, authentication, integrations, and deployment foundations.",
+    tools: ["Node.js", "Python", "PHP", "PostgreSQL", "MySQL", "Supabase", "Docker"],
   },
 ];
 
 export default function Skills() {
-  const revealRef = useScrollReveal();
-  const barRef = useSkillBarAnimation();
+  const ref = useScrollReveal();
 
   return (
-    <section className="section" id="skills" ref={(el) => { revealRef.current = el; barRef.current = el; }}>
-      <div className="reveal">
-        <div className="section-label">Expertise</div>
-        <div className="section-title">
-          Technical <span className="gradient-text">Arsenal</span>
+    <section className="section toolkit-section" id="toolkit" ref={ref} aria-labelledby="toolkit-title">
+      <div className="section-heading section-heading-split reveal">
+        <div>
+          <p className="eyebrow">Toolkit</p>
+          <h2 id="toolkit-title">Capabilities, not percentages.</h2>
         </div>
-        <div className="section-subtitle">
-          A comprehensive toolkit honed through years of building intelligent, scalable systems.
-        </div>
+        <p>
+          I choose tools for the constraints of the system. These are the ones I use
+          most often to move from idea to reliable implementation.
+        </p>
       </div>
-      <div className="skills-grid">
-        {SKILLS.map((skill, i) => (
-          <div key={skill.title} className={`glass-card skill-card reveal reveal-delay-${i + 1}`}>
-            <div className="skill-icon">{skill.icon}</div>
-            <h3>{skill.title}</h3>
-            <p style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>{skill.desc}</p>
-            <div className="skill-tags">
-              {skill.tags.map((tag) => (
-                <span key={tag} className={`skill-tag ${skill.tagColor}`}>{tag}</span>
-              ))}
-            </div>
-            <div className="skill-bar-container">
-              {skill.bars.map((bar) => (
-                <div key={bar.label} className="skill-bar-item">
-                  <div className="skill-bar-header">
-                    <span>{bar.label}</span>
-                    <span>{bar.value}%</span>
-                  </div>
-                  <div className="skill-bar">
-                    <div
-                      className={`skill-bar-fill ${bar.color}`}
-                      style={{ "--target-width": `${bar.value}%` }}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+
+      <div className="capability-grid">
+        {CAPABILITIES.map((capability) => (
+          <article className="capability-card reveal" key={capability.title}>
+            <span className="capability-number">{capability.number}</span>
+            <h3>{capability.title}</h3>
+            <p>{capability.description}</p>
+            <ul aria-label={`${capability.title} tools`}>
+              {capability.tools.map((tool) => <li key={tool}>{tool}</li>)}
+            </ul>
+          </article>
         ))}
       </div>
     </section>

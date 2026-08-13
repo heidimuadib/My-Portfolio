@@ -1,134 +1,96 @@
 "use client";
+
 import { useState } from "react";
 import { useScrollReveal } from "../hooks";
 
-const CONTACT_ITEMS = [
-  { icon: "fas fa-envelope", label: "Email", value: "paul.bongaos.work@gmail.com", href: "mailto:paul.bongaos.work@gmail.com" },
-  { icon: "fas fa-map-marker-alt", label: "Location", value: "Sta. Cruz, Calape, Bohol - Philippines", href: "#" },
-  { icon: "fas fa-phone", label: "Phone", value: "+63 9944714053", href: "tel:+639944714053" },
-];
-
-const SOCIALS = [
-  { icon: "fab fa-github", label: "GitHub", href: "#" },
-  { icon: "fab fa-linkedin-in", label: "LinkedIn", href: "#" },
-  { icon: "fab fa-x-twitter", label: "Twitter", href: "#" },
-  { icon: "fab fa-dev", label: "Dev.to", href: "#" },
-];
-
 export default function Contact() {
   const ref = useScrollReveal();
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState("idle");
+  const [feedback, setFeedback] = useState("");
 
-  const [loading, setLoading] = useState(false);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setStatus("loading");
+    setFeedback("");
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-
-    const formData = {
-      name: e.target.name.value,
-      email: e.target.email.value,
-      subject: e.target.subject.value,
-      message: e.target.message.value,
-    };
+    const form = event.currentTarget;
+    const payload = Object.fromEntries(new FormData(form).entries());
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
 
-      if (response.ok) {
-        setSubmitted(true);
-        setTimeout(() => {
-          setSubmitted(false);
-          e.target.reset();
-        }, 5000);
-      } else {
-        alert("Oops! Something went wrong. Please try again later.");
-      }
-    } catch (error) {
-      console.error("Error sending message:", error);
-      alert("Oops! Something went wrong. Please try again later.");
-    } finally {
-      setLoading(false);
+      if (!response.ok) throw new Error("Request failed");
+
+      setStatus("success");
+      setFeedback("Thanks — your message is on its way. I’ll get back to you soon.");
+      form.reset();
+    } catch {
+      setStatus("error");
+      setFeedback("The form could not send right now. Please email me directly instead.");
     }
   };
 
   return (
-    <section className="section" id="contact" ref={ref}>
-      <div className="reveal">
-        <div className="section-label">Connect</div>
-        <div className="section-title">
-          Let&apos;s Build Something <span className="gradient-text">Amazing</span>
-        </div>
-        <div className="section-subtitle">
-          Have a project in mind? Let&apos;s collaborate and turn your vision into reality.
+    <section className="section contact-section" id="contact" ref={ref} aria-labelledby="contact-title">
+      <div className="contact-heading reveal">
+        <p className="eyebrow">Contact</p>
+        <h2 id="contact-title">Have a workflow that should be simpler?</h2>
+        <p>
+          Tell me what is slowing the team down, what you want to build, or where your
+          tools stop talking to each other.
+        </p>
+        <div className="contact-direct">
+          <a href="mailto:paul.bongaos.work@gmail.com">
+            <span>Email</span>
+            paul.bongaos.work@gmail.com
+          </a>
+          <a href="tel:+639944714053">
+            <span>Phone</span>
+            +63 994 471 4053
+          </a>
+          <p>
+            <span>Location</span>
+            Calape, Bohol · Philippines
+          </p>
         </div>
       </div>
-      <div className="contact-grid">
-        <div className="reveal reveal-delay-1">
-          <div className="contact-info">
-            <h3>Get in Touch</h3>
-            {CONTACT_ITEMS.map((item) => (
-              <a key={item.label} href={item.href} className="contact-item">
-                <div className="contact-icon"><i className={item.icon}></i></div>
-                <div>
-                  <div className="contact-item-label">{item.label}</div>
-                  <div className="contact-item-value">{item.value}</div>
-                </div>
-              </a>
-            ))}
+
+      <form className="contact-form reveal" onSubmit={handleSubmit}>
+        <div className="form-row">
+          <div className="form-field">
+            <label htmlFor="name">Name</label>
+            <input id="name" name="name" type="text" autoComplete="name" placeholder="Your name" maxLength={100} required />
           </div>
-          <div className="social-links">
-            {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} className="social-link" aria-label={s.label}>
-                <i className={s.icon}></i>
-              </a>
-            ))}
+          <div className="form-field">
+            <label htmlFor="email">Email</label>
+            <input id="email" name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={160} required />
           </div>
         </div>
-        <form className="contact-form glass-card reveal reveal-delay-2" onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="name">Full Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-          </div>
-          <div className="form-group">
-            <label htmlFor="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
-          </div>
-          <div className="form-group">
-            <label htmlFor="subject">Subject</label>
-            <input type="text" id="subject" name="subject" placeholder="Project inquiry..." />
-          </div>
-          <div className="form-group">
-            <label htmlFor="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
-          </div>
-          <button
-            type="submit"
-            className="btn-primary"
-            disabled={loading || submitted}
-            style={{
-              justifyContent: "center",
-              background: submitted ? "linear-gradient(135deg, #10b981, #00d4ff)" : undefined,
-              opacity: loading ? 0.7 : 1,
-              cursor: loading ? "not-allowed" : "pointer",
-            }}
-          >
-            {submitted ? (
-              <><i className="fas fa-check"></i> Message Sent!</>
-            ) : loading ? (
-              <><i className="fas fa-spinner fa-spin"></i> Sending...</>
-            ) : (
-              <><i className="fas fa-paper-plane"></i> Send Message</>
-            )}
+        <div className="form-field">
+          <label htmlFor="subject">What can I help with?</label>
+          <input id="subject" name="subject" type="text" placeholder="A short project summary" maxLength={160} />
+        </div>
+        <div className="form-field">
+          <label htmlFor="message">Project details</label>
+          <textarea id="message" name="message" placeholder="The problem, the current process, and the outcome you need…" maxLength={3000} required />
+        </div>
+        <div className="honeypot" aria-hidden="true">
+          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" aria-label="Leave this field empty" />
+        </div>
+        <div className="form-submit">
+          <button className="button button-primary" type="submit" disabled={status === "loading"}>
+            {status === "loading" ? "Sending…" : "Send inquiry"}
+            <span aria-hidden="true">↗</span>
           </button>
-        </form>
-      </div>
+          <p className={`form-feedback${status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
+            {feedback}
+          </p>
+        </div>
+      </form>
     </section>
   );
 }

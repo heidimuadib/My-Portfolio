@@ -1,67 +1,35 @@
-"use client";
-import { useState, useEffect } from "react";
-
-const WORDS = ["Intelligent", "Automated", "Scalable", "Innovative"];
+import ProfileMedia from "./ProfileMedia";
 
 export default function Hero() {
-  const [wordIndex, setWordIndex] = useState(0);
-  const [fading, setFading] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setFading(true);
-      setTimeout(() => {
-        setWordIndex((prev) => (prev + 1) % WORDS.length);
-        setFading(false);
-      }, 300);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <section className="hero" id="hero">
-      <div className="hero-content">
-        <div className="hero-text">
-          <div className="hero-badge">
-            <span className="dot"></span> Available for opportunities
-          </div>
-          <h1>
-            I Build{" "}
-            <span
-              className="gradient-text"
-              style={{
-                opacity: fading ? 0 : 1,
-                transform: fading ? "translateY(10px)" : "translateY(0)",
-                transition: "opacity 0.3s ease, transform 0.3s ease",
-                display: "inline-block",
-              }}
-            >
-              {WORDS[wordIndex]}
-            </span>
-            <br />
-            Digital Experiences
-          </h1>
-          <p className="hero-description">
-            AI Automation Specialist &amp; Full Stack Developer crafting
-            innovative solutions at the intersection of artificial intelligence,
-            process automation, and modern web architecture.
-          </p>
-          <div className="hero-actions">
-            <a href="#projects" className="btn-primary" onClick={(e) => { e.preventDefault(); document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" }); }}>
-              <i className="fas fa-rocket"></i> View Projects
-            </a>
-            <a href="#contact" className="btn-secondary" onClick={(e) => { e.preventDefault(); document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }); }}>
-              <i className="fas fa-paper-plane"></i> Get In Touch
-            </a>
-          </div>
+    <section className="hero" id="top" aria-labelledby="hero-title">
+      <div className="hero-media">
+        <ProfileMedia />
+      </div>
 
+      <div className="hero-copy">
+        <div className="hero-kicker">
+          <span className="availability-dot" aria-hidden="true" />
+          Available for select projects
         </div>
-        <div className="hero-visual">
-          <div className="hero-image-wrapper">
-            <img src="/images/profile-avatar.png" alt="Paul Benjie Bongaos" />
-          </div>
+        <h1 id="hero-title">
+          I build digital systems that make work <em>flow.</em>
+        </h1>
+        <p className="hero-intro">
+          I&apos;m Paul, an automation engineer and full-stack developer turning
+          disconnected tools and repetitive tasks into reliable products and workflows.
+        </p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#work">
+            Explore selected work <span aria-hidden="true">↓</span>
+          </a>
+          <a className="text-link" href="mailto:paul.bongaos.work@gmail.com">
+            paul.bongaos.work@gmail.com <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
+
+      <p className="hero-location">Bohol, Philippines · Working worldwide</p>
     </section>
   );
 }

@@ -1,12 +1,20 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-export function useScrollReveal(dependencies = []) {
+export function useScrollReveal(dependency = null) {
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const revealEls = el.querySelectorAll(".reveal");
+    el.classList.add("reveal-ready");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealEls.forEach((child) => child.classList.add("active"));
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -16,41 +24,14 @@ export function useScrollReveal(dependencies = []) {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
     );
 
-    const revealEls = el.querySelectorAll(".reveal");
     revealEls.forEach((child) => observer.observe(child));
 
     return () => observer.disconnect();
-  }, dependencies);
+  }, [dependency]);
 
   return ref;
 }
 
-export function useSkillBarAnimation() {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("animated");
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    const bars = el.querySelectorAll(".skill-bar-fill");
-    bars.forEach((bar) => observer.observe(bar));
-
-    return () => observer.disconnect();
-  }, []);
-
-  return ref;
-}

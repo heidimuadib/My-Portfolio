@@ -1,4 +1,3 @@
-import AmbientBackground from "./components/AmbientBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -9,18 +8,19 @@ import Contact from "./components/Contact";
 export default function Home() {
   return (
     <>
-      <AmbientBackground />
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-      <footer className="footer">
-        <p>
-          &copy; 2024 <span className="gradient-text">Paul Benjie Bongaos</span>. Crafted
-          with passion and code.
-        </p>
+      <main id="main-content">
+        <Hero />
+        <Projects />
+        <About />
+        <Skills />
+        <Contact />
+      </main>
+      <footer className="site-footer">
+        <p>© {new Date().getFullYear()} Paul Bongaos</p>
+        <p>Designed and built in Bohol, Philippines.</p>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </footer>
     </>
   );
