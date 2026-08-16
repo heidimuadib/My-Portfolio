@@ -40,8 +40,12 @@ export default function Skills() {
       </div>
 
       <div className="capability-grid">
-        {CAPABILITIES.map((capability) => (
-          <article className="capability-card reveal" key={capability.title}>
+        {CAPABILITIES.map((capability, index) => (
+          <article
+            className="capability-card reveal"
+            style={{ "--reveal-delay": `${index * 90}ms` }}
+            key={capability.title}
+          >
             <span className="capability-number">{capability.number}</span>
             <h3>{capability.title}</h3>
             <p>{capability.description}</p>

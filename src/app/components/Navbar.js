@@ -21,6 +21,7 @@ function ThemeIcon() {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("top");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -34,6 +35,35 @@ export default function Navbar() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = ["work", "approach", "toolkit", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible[0]) setActiveSection(visible[0].target.id);
+      },
+      { rootMargin: "-28% 0px -58% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    const onTop = () => {
+      if (window.scrollY < 120) setActiveSection("top");
+    };
+
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onTop);
     };
   }, []);
 
@@ -60,7 +90,16 @@ export default function Navbar() {
           <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <a href={item.href} onClick={() => setMobileOpen(false)}>{item.label}</a>
+                <a
+                  className={activeSection === item.href.slice(1) ? "is-active" : ""}
+                  href={item.href}
+                  onClick={() => {
+                    setActiveSection(item.href.slice(1));
+                    setMobileOpen(false);
+                  }}
+                >
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>

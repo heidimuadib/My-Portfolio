@@ -12,7 +12,7 @@ const PROJECTS = [
     eyebrow: "Mobile finance product",
     title: "WealthTrack",
     description: "A Philippine peso expense tracker for budgets, categories, reports, and shared household spending across Android and iOS.",
-    detail: "React Native + Express Â· PostgreSQL-backed API",
+    detail: "React Native + Express · PostgreSQL-backed API",
     tools: ["React Native", "Node.js", "Prisma", "PostgreSQL"],
   },
   {
@@ -114,17 +114,19 @@ export default function Projects() {
       </div>
 
       <div className="project-toolbar reveal" aria-label="Filter projects">
-        {FILTERS.map((item) => (
-          <button
-            type="button"
-            key={item}
-            className={filter === item ? "is-active" : ""}
-            aria-pressed={filter === item}
-            onClick={() => setFilter(item)}
-          >
-            {item === "All" ? "All work" : item}
-          </button>
-        ))}
+        <div className="filter-group" role="group" aria-label="Project categories">
+          {FILTERS.map((item) => (
+            <button
+              type="button"
+              key={item}
+              className={filter === item ? "is-active" : ""}
+              aria-pressed={filter === item}
+              onClick={() => setFilter(item)}
+            >
+              {item === "All" ? "All work" : item}
+            </button>
+          ))}
+        </div>
         <span>{visibleProjects.length.toString().padStart(2, "0")} projects</span>
       </div>
 
@@ -133,12 +135,17 @@ export default function Projects() {
         key={filter}
       >
         {visibleProjects.map((project, index) => (
-          <article className={`project-card reveal${filter === "All" && index === 0 ? " is-featured" : ""}`} key={project.title}>
+          <article
+            className={`project-card reveal${filter === "All" && index === 0 ? " is-featured" : ""}`}
+            style={{ "--reveal-delay": `${Math.min(index * 70, 350)}ms` }}
+            key={project.title}
+          >
             <div className="project-image-wrap">
               <Image
                 src={project.image}
                 alt={project.imageAlt}
                 fill
+                priority={filter === "All" && index === 0}
                 sizes={filter === "All" && index === 0 ? "(max-width: 900px) 100vw, 58vw" : "(max-width: 700px) 100vw, 50vw"}
               />
             </div>
