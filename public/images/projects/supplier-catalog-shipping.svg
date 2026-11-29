@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Catalog &amp; Shipping Reconciliation</title><desc id="desc">Six-stage process diagram from source data to production shipping operations.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#433b91" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#272b37}.label{font-weight:550}.muted{fill:#646a76}.accent{fill:#433b91}</style>
+<rect width="1920" height="1080" fill="#f8f8f7"/>
+<text x="32" y="65" font-size="43" font-weight="720" text-anchor="start" style="fill:#272b37">Catalog &amp; Shipping Reconciliation</text>
+<text x="34" y="104" font-size="23" font-weight="400" text-anchor="start" style="fill:#646a76">From supplier data to product assignment and shipping operations</text>
+<rect x="1010" y="31" width="282" height="108" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1010" y="28" width="282" height="108" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<text x="1027" y="69" font-size="32" font-weight="720" text-anchor="start" style="fill:#433b91">4,064</text>
+<text x="1027" y="94" font-size="17" font-weight="500" text-anchor="start" style="fill:#646a76">Product occurrences ·</text>
+<text x="1027" y="115" font-size="17" font-weight="500" text-anchor="start" style="fill:#646a76">Normalized</text>
+<rect x="1308" y="31" width="282" height="108" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1308" y="28" width="282" height="108" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<text x="1325" y="69" font-size="32" font-weight="720" text-anchor="start" style="fill:#433b91">4,171</text>
+<text x="1325" y="94" font-size="17" font-weight="500" text-anchor="start" style="fill:#646a76">Image mappings ·</text>
+<text x="1325" y="115" font-size="17" font-weight="500" text-anchor="start" style="fill:#646a76">Matched</text>
+<rect x="1606" y="31" width="282" height="108" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1606" y="28" width="282" height="108" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<text x="1623" y="69" font-size="32" font-weight="720" text-anchor="start" style="fill:#433b91">2,821</text>
+<text x="1623" y="94" font-size="17" font-weight="500" text-anchor="start" style="fill:#646a76">Supplier assignments ·</text>
+<text x="1623" y="115" font-size="17" font-weight="500" text-anchor="start" style="fill:#646a76">Resolved</text>
+<rect x="32" y="168" width="250" height="766" rx="17" fill="#22223a" opacity=".045"/>
+<rect x="32" y="165" width="250" height="766" rx="17" fill="#fdfdfd" stroke="#dcdde4" stroke-width="1.2"/>
+<path d="M49 166 H265 Q281 166 281 182 V251 H33 V182 Q33 166 49 166 Z" fill="#eeedf7"/>
+<text x="49" y="202" font-size="26" font-weight="720" text-anchor="start" style="fill:#433b91">01</text>
+<text x="49" y="233" font-size="24" font-weight="680" text-anchor="start" style="fill:#272b37">Source data</text>
+<rect x="302" y="168" width="250" height="766" rx="17" fill="#22223a" opacity=".045"/>
+<rect x="302" y="165" width="250" height="766" rx="17" fill="#fdfdfd" stroke="#dcdde4" stroke-width="1.2"/>
+<path d="M319 166 H535 Q551 166 551 182 V251 H303 V182 Q303 166 319 166 Z" fill="#eeedf7"/>
+<text x="319" y="202" font-size="26" font-weight="720" text-anchor="start" style="fill:#433b91">02</text>
+<text x="319" y="233" font-size="24" font-weight="680" text-anchor="start" style="fill:#272b37">Normalize</text>
+<rect x="572" y="168" width="250" height="766" rx="17" fill="#22223a" opacity=".045"/>
+<rect x="572" y="165" width="250" height="766" rx="17" fill="#fdfdfd" stroke="#dcdde4" stroke-width="1.2"/>
+<path d="M589 166 H805 Q821 166 821 182 V251 H573 V182 Q573 166 589 166 Z" fill="#eeedf7"/>
+<text x="589" y="202" font-size="26" font-weight="720" text-anchor="start" style="fill:#433b91">03</text>
+<text x="589" y="233" font-size="24" font-weight="680" text-anchor="start" style="fill:#272b37">Validate</text>
+<rect x="842" y="168" width="250" height="766" rx="17" fill="#22223a" opacity=".045"/>
+<rect x="842" y="165" width="250" height="766" rx="17" fill="#fdfdfd" stroke="#dcdde4" stroke-width="1.2"/>
+<path d="M859 166 H1075 Q1091 166 1091 182 V251 H843 V182 Q843 166 859 166 Z" fill="#eeedf7"/>
+<text x="859" y="202" font-size="26" font-weight="720" text-anchor="start" style="fill:#433b91">04</text>
+<text x="859" y="233" font-size="24" font-weight="680" text-anchor="start" style="fill:#272b37">Deduplicate</text>
+<rect x="1112" y="168" width="330" height="766" rx="17" fill="#22223a" opacity=".045"/>
+<rect x="1112" y="165" width="330" height="766" rx="17" fill="#fdfdfd" stroke="#dcdde4" stroke-width="1.2"/>
+<path d="M1129 166 H1425 Q1441 166 1441 182 V251 H1113 V182 Q1113 166 1129 166 Z" fill="#eeedf7"/>
+<text x="1129" y="202" font-size="26" font-weight="720" text-anchor="start" style="fill:#433b91">05</text>
+<text x="1129" y="233" font-size="24" font-weight="680" text-anchor="start" style="fill:#272b37">Review</text>
+<rect x="1462" y="168" width="426" height="766" rx="17" fill="#22223a" opacity=".045"/>
+<rect x="1462" y="165" width="426" height="766" rx="17" fill="#fdfdfd" stroke="#dcdde4" stroke-width="1.2"/>
+<path d="M1479 166 H1871 Q1887 166 1887 182 V251 H1463 V182 Q1463 166 1479 166 Z" fill="#eeedf7"/>
+<text x="1479" y="202" font-size="26" font-weight="720" text-anchor="start" style="fill:#433b91">06</text>
+<text x="1479" y="233" font-size="24" font-weight="680" text-anchor="start" style="fill:#272b37">Production</text>
+<path d="M157 423 V475" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M427 391 V425" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M427 536 V570" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M697 424 V477" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M266 530 H292 V335 H318" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M536 625 H562 V362 H588" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M806 539 H832 V435 H858" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1076 435 H1102 V344 H1150" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1277 400 V440" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1277 550 V619" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1365 495 H1452 V323 H1480" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1150 672 H1131 V375 H1150" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+<path d="M1675 372 V401" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1675 492 V522" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1585 570 H1573 V645" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1765 570 H1777 V645" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1573 745 V778 H1592 V809" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1777 745 V778 H1758 V809" fill="none" stroke="#433b91" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="48" y="291" width="218" height="135" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="48" y="288" width="218" height="135" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(142.0 303) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></g>
+<text x="157.0" y="355" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Supplier catalog</text>
+<text x="157.0" y="380" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">files</text>
+<text x="157.0" y="407" font-size="16" font-weight="400" text-anchor="middle" style="fill:#646a76">CSV / XLSX</text>
+<rect x="48" y="478" width="218" height="110" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="48" y="475" width="218" height="110" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(142.0 490) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></g>
+<text x="157.0" y="542" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Catalog extraction</text>
+<rect x="318" y="283" width="218" height="111" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="318" y="280" width="218" height="111" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(412.0 295) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11M3 14h18"/></g>
+<text x="427.0" y="347" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Product &amp; SKU</text>
+<text x="427.0" y="372" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">mapping</text>
+<rect x="318" y="428" width="218" height="111" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="318" y="425" width="218" height="111" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(412.0 440) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.4"/></g>
+<text x="427.0" y="492" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Supplier attribution</text>
+<rect x="318" y="573" width="218" height="111" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="318" y="570" width="218" height="111" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(412.0 585) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/></g>
+<text x="427.0" y="637" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Image mapping</text>
+<rect x="588" y="303" width="218" height="124" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="588" y="300" width="218" height="124" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(682.0 315) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></g>
+<text x="697.0" y="367" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Pricing &amp; currency</text>
+<text x="697.0" y="392" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">validation</text>
+<rect x="588" y="480" width="218" height="124" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="588" y="477" width="218" height="124" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<text x="697.0" y="522.0" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Missing rates &amp;</text>
+<text x="697.0" y="547.0" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">incomplete</text>
+<text x="697.0" y="572.0" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">mappings flagged</text>
+<rect x="858" y="383" width="218" height="110" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="858" y="380" width="218" height="110" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(952.0 395) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></g>
+<text x="967.0" y="447" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Duplicate &amp;</text>
+<text x="967.0" y="472" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">variant review</text>
+<rect x="1150" y="291" width="254" height="112" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1150" y="288" width="254" height="112" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(1262.0 303) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></g>
+<text x="1277.0" y="355" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Admin review</text>
+<path d="M1277 440.0 L1365.0 495 1277 550.0 1189.0 495 Z" fill="#eeedf7" stroke="#433b91" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1277" y="502" font-size="20" font-weight="650" text-anchor="middle" style="fill:#433b91">Resolved?</text>
+<rect x="1150" y="622" width="254" height="106" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1150" y="619" width="254" height="106" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(1262.0 634) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></g>
+<text x="1277.0" y="686" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Kept visible for</text>
+<text x="1277.0" y="711" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">review</text>
+<text x="1302" y="583" font-size="17" font-weight="650" text-anchor="middle" style="fill:#433b91">No</text>
+<text x="1403" y="484" font-size="17" font-weight="650" text-anchor="middle" style="fill:#433b91">Yes</text>
+<rect x="1120" y="554" width="88" height="28" rx="6" fill="#fdfdfd" stroke="none" stroke-width="1.2"/>
+<text x="1164" y="574" font-size="17" font-weight="650" text-anchor="middle" style="fill:#433b91">Re-check</text>
+<rect x="1480" y="277" width="390" height="98" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1480" y="274" width="390" height="98" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(1660.0 289) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.4"/></g>
+<text x="1675.0" y="341" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Product assignment</text>
+<rect x="1480" y="404" width="390" height="91" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1480" y="401" width="390" height="91" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<g transform="translate(1660.0 416) scale(1.25)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2" fill="white"/><circle cx="18" cy="18" r="2" fill="white"/></g>
+<text x="1675.0" y="468" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">State-level shipping rates</text>
+<path d="M1675 522.0 L1765.0 570 1675 618.0 1585.0 570 Z" fill="#eeedf7" stroke="#433b91" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1675" y="577" font-size="20" font-weight="650" text-anchor="middle" style="fill:#433b91">Rate available?</text>
+<text x="1548" y="615" font-size="17" font-weight="650" text-anchor="middle" style="fill:#433b91">Yes</text>
+<text x="1800" y="615" font-size="17" font-weight="650" text-anchor="middle" style="fill:#433b91">No</text>
+<rect x="1480" y="648" width="186" height="100" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1480" y="645" width="186" height="100" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<text x="1573.0" y="690.0" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Supplier</text>
+<text x="1573.0" y="715.0" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">confirmation</text>
+<rect x="1684" y="648" width="186" height="100" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1684" y="645" width="186" height="100" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<text x="1777.0" y="702.0" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Quote fallback</text>
+<rect x="1480" y="812" width="390" height="83" rx="12" fill="#22223a" opacity=".045"/>
+<rect x="1480" y="809" width="390" height="83" rx="12" fill="#fff" stroke="#dcdde4" stroke-width="1.2"/>
+<text x="1675.0" y="857.5" font-size="20" font-weight="550" text-anchor="middle" style="fill:#272b37">Operational review</text>
+<rect x="32" y="952" width="1060" height="52" rx="10" fill="#eeedf7" stroke="#dddbea" stroke-width="1.2"/>
+<g transform="translate(49 963) scale(1.1666666666666667)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></g>
+<text x="91" y="985" font-size="21" font-weight="550" text-anchor="start" style="fill:#433b91">Python scripts – extraction, normalization, validation, deduplication</text>
+<rect x="1112" y="952" width="776" height="52" rx="10" fill="#eeedf7" stroke="#dddbea" stroke-width="1.2"/>
+<g transform="translate(1129 963) scale(1.1666666666666667)" fill="none" stroke="#433b91" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></g>
+<text x="1171" y="985" font-size="20" font-weight="550" text-anchor="start" style="fill:#433b91">Supabase · PostgreSQL · SQL – review &amp; production data</text>
+<text x="32" y="1048" font-size="17" font-weight="400" text-anchor="start" style="fill:#646a76">Process diagram. Client and supplier names omitted.</text>
+<text x="1888" y="1048" font-size="17" font-weight="400" text-anchor="end" style="fill:#646a76">Python · Supabase · PostgreSQL · SQL · Shopify · CSV/XLSX · Lovable</text>
+</svg>

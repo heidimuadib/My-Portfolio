@@ -1,41 +1,24 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+node_modules
+dist
+*.local
+.env
+.env.*
+!.env.example
+scripts/out/
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+# TypeScript incremental build state
 *.tsbuildinfo
-next-env.d.ts
+
+# Local dev-tool state and review screenshots (root only: public/images/projects/ must stay tracked)
+/feedback.json
+/heatmap.json
+/projects/
+/docs/validation/
+
+# Unused original screenshots (the site ships the .webp / .svg versions)
+/public/images/paul/profile-avatar.png
+/public/images/paul/project-gsy.png
+/public/images/projects/apex-premium-roofing-workflow.png
+/public/images/projects/emergency-plumber-au-workflow.png
+/public/images/projects/sparky-electrical-workflow.png

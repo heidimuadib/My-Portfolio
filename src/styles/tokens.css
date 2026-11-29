@@ -1,0 +1,92 @@
+:root {
+  /* Clean Editorial Surfaces — Light (94% neutral warm paper + crisp white windows) */
+  --paper: #faf9f6;
+  --surface: #ffffff;
+  --soft: #f2f0eb;
+  --soft-strong: #e8e5dd;
+  --inverse: #171615;
+  --on-inverse: #faf9f6;
+
+  /* Editorial Ink Hierarchy (7:1+ body contrast, 4.8:1+ muted contrast) */
+  --text: #171615;
+  --text-body: #3d3b37;
+  --muted: #6b6860;
+  --line: #e4e1da;
+  --line-strong: #cfcbc1;
+
+  /* Single Disciplined Accent — Editorial Blueprint Cobalt (Zero green, zero violet) */
+  --accent: #1b47c8;
+  --accent-hover: #14369b;
+  --accent-soft: #edf2fd;
+  --on-accent: #ffffff;
+
+  /* Semantic State Tokens (Strictly inside live product UI demonstrations) */
+  --demo-warn: #9a5b13;
+  --demo-warn-bg: #fdf5ea;
+  --demo-urgent: #b42318;
+  --demo-urgent-bg: #fef0ee;
+  --demo-ok: #1b47c8;
+  --demo-ok-bg: #edf2fd;
+
+  /* Typography */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Strict Type Scale (Nothing below 13px) */
+  --t-h1: clamp(2.35rem, 3.6vw, 3.55rem);
+  --t-h2: clamp(1.95rem, 3vw, 2.85rem);
+  --t-h3: clamp(1.2rem, 1.5vw, 1.42rem);
+  --t-lead: clamp(1.08rem, 1.35vw, 1.25rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-label: 0.8125rem;
+
+  /* Layout & Rhythm (Side rail + equal edges + generous editorial whitespace) */
+  --rail: 280px;
+  --wrap: 1180px;
+  --gut: clamp(20px, 4vw, 56px);
+  --nav-h: 0px;
+  --section-space: clamp(80px, 9vw, 124px);
+
+  /* Radius Family (Soft architectural precision) */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+
+  /* Motion Tokens (Taste Skill micro-interaction curves) */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: 160ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+}
+
+:root[data-theme='dark'] {
+  --paper: #111110;
+  --surface: #191918;
+  --soft: #22211f;
+  --soft-strong: #2c2b28;
+  --inverse: #f3f1ec;
+  --on-inverse: #111110;
+
+  --text: #f3f1ec;
+  --text-body: #c9c6be;
+  --muted: #9a968e;
+  --line: #2b2a27;
+  --line-strong: #3c3a36;
+
+  --accent: #6c98ff;
+  --accent-hover: #8ab0ff;
+  --accent-soft: #1a243b;
+  --on-accent: #0b1120;
+
+  --demo-warn: #f3b366;
+  --demo-warn-bg: #2d2215;
+  --demo-urgent: #f98076;
+  --demo-urgent-bg: #311a18;
+  --demo-ok: #7ca4ff;
+  --demo-ok-bg: #1a243b;
+
+  color-scheme: dark;
+}
