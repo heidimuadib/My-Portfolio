@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary" />
     <script>
       (function () {
-        var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var theme = 'light';
         try { var saved = localStorage.getItem('pv2-theme'); if (saved === 'light' || saved === 'dark') theme = saved; } catch (e) {}
         document.documentElement.dataset.theme = theme;
         document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#111110' : '#faf9f6');

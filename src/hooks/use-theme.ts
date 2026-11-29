@@ -1,21 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getInitialTheme, setTheme, type Theme } from '@/lib/theme'
-import { readStorage, STORAGE_KEYS } from '@/lib/storage'
 
 export function useTheme(): { theme: Theme; toggleTheme: () => Promise<void> } {
   const [theme, setThemeState] = useState<Theme>(getInitialTheme)
   useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    // Keeps other open tabs in step when the visitor flips the toggle in one of them.
     const sync = () => {
-      const saved = readStorage(STORAGE_KEYS.theme)
-      const next = saved === 'light' || saved === 'dark' ? saved : media.matches ? 'dark' : 'light'
+      const next = getInitialTheme()
       setThemeState(next)
       document.documentElement.dataset.theme = next
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#111110' : '#faf9f6')
     }
-    media.addEventListener('change', sync)
     window.addEventListener('storage', sync)
-    return () => { media.removeEventListener('change', sync); window.removeEventListener('storage', sync) }
+    return () => window.removeEventListener('storage', sync)
   }, [])
 
   /** Resolves when the cross-fade has finished. */

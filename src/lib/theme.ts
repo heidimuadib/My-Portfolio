@@ -5,11 +5,10 @@ export type Theme = 'light' | 'dark'
 /** Browser chrome color per theme. Keep in sync with --bg in tokens.css. */
 const THEME_COLOR: Record<Theme, string> = { light: '#faf9f6', dark: '#111110' }
 
-/** Match the pre-paint script, honoring explicit preference before the system. */
+/** Match the pre-paint script: light unless the visitor chose dark with the toggle. */
 export function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'light'
-  const saved = readStorage(STORAGE_KEYS.theme)
-  return saved === 'light' || saved === 'dark' ? saved : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return readStorage(STORAGE_KEYS.theme) === 'dark' ? 'dark' : 'light'
 }
 
 function paint(theme: Theme): void {
