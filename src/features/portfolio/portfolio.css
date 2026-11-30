@@ -2432,12 +2432,6 @@
   .workflow-fade { animation: none; }
 }
 
-.case-diagram-note {
-  margin-top: -12px;
-  font-size: var(--t-small);
-  color: var(--muted);
-}
-
 .case-dialog::backdrop {
   background: rgba(17, 17, 16, 0.68);
 }

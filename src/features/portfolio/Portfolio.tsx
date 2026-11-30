@@ -276,7 +276,7 @@ function CoreStackMarquee() {
 }
 
 // The top three: shown on Home, and listed first in Selected Work.
-const featuredProjectIds = ['wealthtrack', 'solar-lead-reactivation', 'unforgettable-times-usa'];
+const featuredProjectIds = ['wealthtrack', 'tax-season-reactivation', 'unforgettable-times-usa'];
 const featuredRank = (project: Project) => {
   const index = featuredProjectIds.indexOf(project.id);
   return index === -1 ? featuredProjectIds.length : index;
@@ -616,7 +616,6 @@ function CaseDetails({ project }: { project: Project }) {
             {project.diagramSet
               ? <WorkflowSet key={project.id} items={project.diagramSet} />
               : <WorkflowViewer key={project.id} diagram={project.workflowDiagram} />}
-            {project.diagramNote && <p className="case-diagram-note">{project.diagramNote}</p>}
           </>
         ) : (
           <ProjectVisual project={project} />

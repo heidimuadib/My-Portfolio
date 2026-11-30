@@ -33,8 +33,6 @@ export type Project = {
   hidden?: boolean
   /** Several diagrams shown in one switchable viewer (takes the place of workflowDiagram in a written case study). */
   diagramSet?: { label: string; src: string; width: number; height: number; alt: string }[]
-  /** One line under the viewer saying where the diagrams come from. */
-  diagramNote?: string
   /** App screenshots shown as a swipeable row in the case study, in place of the card visual. */
   screens?: { src: string; alt: string }[]
   visualSteps?: string[]
