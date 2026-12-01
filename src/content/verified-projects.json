@@ -46,6 +46,47 @@
     "classification": "Client assessment"
   },
   {
+    "number": "16",
+    "category": "Automation",
+    "eyebrow": "Automation / Tax services",
+    "title": "Tax Document Follow-up & AI Voice Agent",
+    "description": "A GoHighLevel workflow and outbound AI voice agent for a tax preparation office. It follows up with clients whose tax returns are on hold because their documents haven't been uploaded yet, and it stops automatically once the owner confirms the documents are in.",
+    "detail": "Document follow-up · Stage checks · AI voice call",
+    "tools": ["GoHighLevel", "Workflows", "Pipelines & Opportunities", "Voice AI Agents", "Custom Values", "Internal Notifications", "Email", "SMS"],
+    "caseStudy": {
+      "intro": "A GoHighLevel follow-up workflow paired with an outbound AI voice agent. A \"waiting on docs\" tag moves the client's opportunity to the Waiting on Documents stage of the tax clients pipeline and starts a fixed follow-up sequence that ends with a handoff to the owner.",
+      "problem": "Clients upload documents in a separate portal. The portal emails the owner, who checks the files and moves the opportunity to Tax Return In Processing. Follow-ups needed to stop once that card moved or the client replied, without sharing tax details with the wrong person.",
+      "role": "I worked on workflow design, stage-check logic, message copy, the AI voice agent prompt and guardrails, the call-outcome structure, and the testing plan.",
+      "workflow": ["Tag trigger", "Stage update", "Email + SMS", "AI voice call", "Stage checks", "Owner handoff"],
+      "implementation": [
+        "Email + SMS with the secure upload link on Day 0 (a custom value, so the link can change without editing the workflow), an outbound AI voice call on Day 2, an SMS + email final reminder on Day 4, and an internal notification on Day 6 for personal follow-up, with no loops",
+        "Stage check before each follow-up: if the owner has moved the card out of Waiting on Documents, the tag is removed and the workflow ends; the tag is also removed after the owner handoff, so the follow-up can be restarted by re-tagging",
+        "Stop on response is on, so a client reply stops the automation and the owner handles it from the Conversations inbox",
+        "SMS shares the account's daily limit with marketing campaigns; marketing has its own cap and hold switch, so client follow-ups keep sending while marketing is paused",
+        "The voice agent identifies itself as a virtual assistant, never claims to be the preparer, and verifies the client before mentioning their tax return; no details go to anyone else, and voicemail gets only a short callback message",
+        "Call handling for upload timing, busy clients, portal access problems, \"already uploaded\" (flagged for review, never argued), and missing-document questions (escalated to staff instead of guessing); bookings, callback requests, and transfers are confirmed only when the action succeeds",
+        "Guardrails: no requests for SSNs, passwords, or account details, no tax advice, no requests for documents by text or email, and opt-out requests are respected",
+        "One recorded outcome per call: timeframe given, already uploaded, needs portal help, needs staff follow-up, appointment booked, callback requested, wrong person, wrong number, voicemail left, or opted out"
+      ],
+      "challenges": "The documents live in a separate system that GoHighLevel can't see, so the workflow can't detect uploads directly. Instead of building a fragile integration, I used the owner's existing habit of moving the pipeline card as the signal and checked the stage before every follow-up. On the AI side, the main constraint was privacy: the agent verifies identity first and never shares tax details on voicemail or with other people.",
+      "outcome": "The design gives the office a consistent, hands-off way to chase missing documents that stops on its own once the owner confirms the documents are in or the client replies.",
+      "metrics": ["4 touchpoints over 6 days (email, SMS, AI call, final reminder)", "3 stage checks, one before each follow-up", "10 recorded call outcomes"]
+    },
+    "visualLabel": "WAITING ON DOCS → OWNER HANDOFF",
+    "visualSteps": ["Tag trigger", "Email + SMS", "AI voice call", "Owner handoff"],
+    "id": "tax-document-follow-up",
+    "image": "/images/projects/tax-document-follow-up/00-voice-agent.webp",
+    "imageAlt": "GoHighLevel voice AI agent setup for the outbound Waiting on Documents call, with the office name covered",
+    "imageLabel": "document chase / ai voice follow-up",
+    "diagramSet": [
+      {"label":"Voice AI agent","src":"/images/projects/tax-document-follow-up/00-voice-agent.webp","width":1656,"height":950,"alt":"GoHighLevel voice AI agent setup for the outbound Waiting on Documents call, with the office name covered"},
+      {"label":"Document follow-up","src":"/images/projects/tax-document-follow-up/01-follow-up-workflow.webp","width":1191,"height":2000,"alt":"Waiting on Documents follow-up workflow with email, SMS, AI voice call, three stage checks and an owner notification"},
+      {"label":"Stage-change updates","src":"/images/projects/tax-document-follow-up/02-stage-updates.webp","width":1672,"height":941,"alt":"Workflow that sends email and SMS updates when a client's pipeline stage changes"}
+    ],
+    "workflowDiagram": { "src": "/images/projects/tax-document-follow-up/00-voice-agent.webp", "width": 1656, "height": 950, "alt": "GoHighLevel voice AI agent setup for the outbound Waiting on Documents call, with the office name covered" },
+    "classification": "Client assessment"
+  },
+  {
     "number": "14",
     "category": "Full Stack",
     "eyebrow": "E-commerce / Event planning platform",
