@@ -276,7 +276,7 @@ function CoreStackMarquee() {
 }
 
 // The top three: shown on Home.
-const featuredProjectIds = ['wealthtrack', 'tax-season-reactivation', 'unforgettable-times-usa'];
+const featuredProjectIds = ['wealthtrack', 'property-search-skip-trace', 'unforgettable-times-usa'];
 // Selected Work starts with these, in this order, so the two tax projects sit side by side.
 const workLeadIds = ['wealthtrack', 'tax-season-reactivation', 'tax-document-follow-up', 'unforgettable-times-usa'];
 const workRank = (project: Project) => {
