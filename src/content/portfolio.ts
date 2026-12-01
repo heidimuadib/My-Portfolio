@@ -33,6 +33,8 @@ export type Project = {
   hidden?: boolean
   /** Several diagrams shown in one switchable viewer (takes the place of workflowDiagram in a written case study). */
   diagramSet?: { label: string; src: string; width: number; height: number; alt: string }[]
+  /** Adds a "Raw prompt" tab after the diagramSet images, shown as plain text. */
+  rawPrompt?: string
   /** App screenshots shown as a swipeable row in the case study, in place of the card visual. */
   screens?: { src: string; alt: string }[]
   visualSteps?: string[]

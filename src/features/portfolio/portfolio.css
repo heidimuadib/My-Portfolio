@@ -2754,6 +2754,18 @@
 .workflow-modal .workflow-scroll { flex: 1; min-height: 0; }
 .workflow-scroll:focus-visible { outline-offset: -3px; }
 .workflow-scroll img { display: block; max-width: none; height: auto; margin-inline: auto; }
+.workflow-prompt { background: var(--surface); }
+.workflow-prompt pre {
+  max-width: 78ch;
+  margin: 0 auto;
+  padding: 18px 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
 
 .case-section {
   margin-top: 28px;

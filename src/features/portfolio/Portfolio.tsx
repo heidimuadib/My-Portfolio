@@ -616,7 +616,7 @@ function CaseDetails({ project }: { project: Project }) {
           <>
             {project.imageLabel && <p className="case-tagline">{project.imageLabel}</p>}
             {project.diagramSet
-              ? <WorkflowSet key={project.id} items={project.diagramSet} />
+              ? <WorkflowSet key={project.id} items={project.diagramSet} prompt={project.rawPrompt} />
               : <WorkflowViewer key={project.id} diagram={project.workflowDiagram} />}
           </>
         ) : (

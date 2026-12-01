@@ -5,26 +5,30 @@ import type { Project } from '@/content/portfolio'
 
 const scales = [100, 150, 200, 300, 400, 600, 800]
 
-type Diagram = NonNullable<Project['workflowDiagram']>
+/** An image, or (when `text` is set) a plain-text tab shown in the same viewer. */
+type Diagram = NonNullable<Project['workflowDiagram']> & { text?: string }
 
 /** Previous / next controls, shown when a case study has several diagrams. */
 type Stepper = { title: string; onStep: (step: number) => void }
 
-/** Several diagrams in one viewer; switching keeps full screen open. */
-export function WorkflowSet({ items }: { items: NonNullable<Project['diagramSet']> }) {
+/** Several diagrams in one viewer, plus an optional raw prompt tab; switching keeps full screen open. */
+export function WorkflowSet({ items, prompt }: { items: NonNullable<Project['diagramSet']>; prompt?: string }) {
   const [index, setIndex] = useState(0)
-  const item = items[index] ?? items[0]
+  const tabs: (Diagram & { label: string })[] = prompt
+    ? [...items, { label: 'Raw prompt', src: 'raw-prompt', width: 0, height: 0, alt: '', text: prompt }]
+    : items
+  const item = tabs[index] ?? tabs[0]
   if (!item) return null
-  const onStep = (step: number) => setIndex((i) => (i + step + items.length) % items.length)
+  const onStep = (step: number) => setIndex((i) => (i + step + tabs.length) % tabs.length)
 
   return (
     <>
       <div className="diagram-picker" role="group" aria-label="Choose a workflow">
-        {items.map((d, i) => (
+        {tabs.map((d, i) => (
           <button key={d.src} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{d.label}</button>
         ))}
       </div>
-      <WorkflowViewer diagram={item} stepper={{ title: `${item.label} · ${index + 1} / ${items.length}`, onStep }} />
+      <WorkflowViewer diagram={item} stepper={{ title: `${item.label} · ${index + 1} / ${tabs.length}`, onStep }} />
     </>
   )
 }
@@ -93,15 +97,19 @@ function DiagramPane({ diagram, stepper, fileScale, action, onAction }: { diagra
           </div>
         ) : <h3>Workflow diagram</h3>}
         <button type="button" className="button button-secondary workflow-expand" onClick={onAction}>{action}</button>
-        <div className="workflow-zoom" role="group" aria-label="Diagram zoom">
-          <button type="button" className="icon-button" aria-label="Zoom out" disabled={level === 0} onClick={() => zoom(level - 1)}><Minus /></button>
-          <output aria-label="Diagram scale">{scales[level]}%</output>
-          <button type="button" className="icon-button" aria-label="Zoom in" disabled={level === scales.length - 1} onClick={() => zoom(level + 1)}><Plus /></button>
-          <button type="button" className="button button-secondary" disabled={level === 0} onClick={() => zoom(0)}>Fit width</button>
-        </div>
+        {diagram.text === undefined && (
+          <div className="workflow-zoom" role="group" aria-label="Diagram zoom">
+            <button type="button" className="icon-button" aria-label="Zoom out" disabled={level === 0} onClick={() => zoom(level - 1)}><Minus /></button>
+            <output aria-label="Diagram scale">{scales[level]}%</output>
+            <button type="button" className="icon-button" aria-label="Zoom in" disabled={level === scales.length - 1} onClick={() => zoom(level + 1)}><Plus /></button>
+            <button type="button" className="button button-secondary" disabled={level === 0} onClick={() => zoom(0)}>Fit width</button>
+          </div>
+        )}
       </div>
-      <div ref={viewport} className="workflow-scroll" role="region" aria-label="Scrollable workflow diagram" tabIndex={0}>
-        <img key={diagram.src} className={stepper ? 'workflow-fade' : undefined} ref={image} src={diagram.src} width={diagram.width} height={diagram.height} alt={diagram.alt} style={{ width }} />
+      <div ref={viewport} className={diagram.text === undefined ? 'workflow-scroll' : 'workflow-scroll workflow-prompt'} role="region" aria-label={diagram.text === undefined ? 'Scrollable workflow diagram' : 'Scrollable raw prompt'} tabIndex={0}>
+        {diagram.text === undefined
+          ? <img key={diagram.src} className={stepper ? 'workflow-fade' : undefined} ref={image} src={diagram.src} width={diagram.width} height={diagram.height} alt={diagram.alt} style={{ width }} />
+          : <pre className="workflow-fade">{diagram.text}</pre>}
       </div>
     </section>
   )
