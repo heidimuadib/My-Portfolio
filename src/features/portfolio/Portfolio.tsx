@@ -275,11 +275,13 @@ function CoreStackMarquee() {
   );
 }
 
-// The top three: shown on Home, and listed first in Selected Work.
+// The top three: shown on Home.
 const featuredProjectIds = ['wealthtrack', 'tax-season-reactivation', 'unforgettable-times-usa'];
-const featuredRank = (project: Project) => {
-  const index = featuredProjectIds.indexOf(project.id);
-  return index === -1 ? featuredProjectIds.length : index;
+// Selected Work starts with these, in this order, so the two tax projects sit side by side.
+const workLeadIds = ['wealthtrack', 'tax-season-reactivation', 'tax-document-follow-up', 'unforgettable-times-usa'];
+const workRank = (project: Project) => {
+  const index = workLeadIds.indexOf(project.id);
+  return index === -1 ? workLeadIds.length : index;
 };
 const featuredProjects = featuredProjectIds
   .map((id) => projects.find((p) => p.id === id))
@@ -466,7 +468,7 @@ function ProjectCard({
 
 function WorkSection() {
   const [filter, setFilter] = useState('All work');
-  const ordered = [...projects].sort((a, b) => featuredRank(a) - featuredRank(b) || a.number.localeCompare(b.number));
+  const ordered = [...projects].sort((a, b) => workRank(a) - workRank(b) || a.number.localeCompare(b.number));
   const shown = ordered.filter((p) => filter === 'All work' || p.category === filter);
   const isAllWork = filter === 'All work';
 
